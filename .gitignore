@@ -1,0 +1,14 @@
+.DS_Store
+
+# PlatformIO
+.pio/
+.vscode/
+
+# Arduino
+build/
+*.hex
+*.elf
+
+# Přístupové údaje
+secrets.h
+.env
