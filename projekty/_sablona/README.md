@@ -34,9 +34,18 @@ flowchart LR
     UNO -. "5V, GND" .-> LED
 ```
 
+## Komunikace
+
+Zprávy mezi deskou a aplikací v počítači. Když projekt aplikaci nemá, sekci smaž.
+
+| Směr | Zpráva | Význam |
+|---|---|---|
+| počítač → deska | `?` | pošli stav |
+| deska → počítač | `LED 1` / `LED 0` | LED svítí / nesvítí |
+
 ## Spuštění
 
-Jak kód nahrát a co má deska dělat.
+Jak nahrát firmware, jak spustit aplikaci a co se má stát.
 
 ## Poznámky
 

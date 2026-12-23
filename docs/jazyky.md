@@ -1,36 +1,27 @@
-# V čem programovat Arduino
+# Jazyky
 
-Platí pro desku kompatibilní s UNO: předpokládá se čip ATmega328P, tedy 32 KB flash a 2 KB RAM.
-
-## Program běží přímo na desce
-
-| Jazyk | Nástroje | Obtížnost | Podpora modulů z kitu | Kdy zvolit |
-|---|---|---|---|---|
-| **C++ (Arduino)** | Arduino IDE, nebo VS Code + PlatformIO | nízká | plná, manuál i většina návodů | výchozí volba |
-| **C bez Arduino knihoven** | avr-gcc + avr-libc | vysoká | ovladače si píšeš sám | chceš pochopit registry a časovače |
-| **Rust** | avr-hal, nightly toolchain | vysoká | částečná, komunitní knihovny | Rust už znáš nebo se ho chceš učit |
-| **Go (TinyGo)** | TinyGo | střední | částečná, 2 KB RAM rychle dojdou | znáš Go a stačí ti malé projekty |
-| **Bloky** | mBlock | velmi nízká | základní moduly | první kroky, děti |
-
-## Program běží v počítači
-
-Na desce je nahraný firmware Firmata a počítač ji ovládá přes USB. Deska proto nefunguje samostatně a moduly citlivé na časování (DHT11, IR přijímač) standardní Firmata nepodporuje.
-
-| Jazyk | Nástroje | Kdy zvolit |
+| Část | Jazyk | Kde běží |
 |---|---|---|
-| **Python** | pyFirmata2 | propojení s počítačem, grafy, zpracování dat |
-| **JavaScript** | Node.js + Johnny-Five | propojení s webem |
+| **Firmware** | Rust (avr-hal) | na desce |
+| **Aplikace** | Python (pyserial) nebo JavaScript (Node.js, serialport) | v počítači |
 
-## Co na UNO nejde
+Rust čte senzory a řídí výstupy. Aplikace posílá příkazy a zpracovává nebo zobrazuje data. Python se hodí na měření, grafy a zpracování dat, JavaScript na propojení s webem. Projekt nemusí mít aplikaci žádnou, firmware funguje i samostatně.
 
-**MicroPython a CircuitPython** se do 2 KB RAM nevejdou. Pro Python přímo na čipu je potřeba jiná deska, například Raspberry Pi Pico nebo ESP32.
+## Komunikace
 
-## Co používám
+Firmware a aplikace si přes USB (sériová linka, 57600 baudů) posílají krátké textové zprávy. Každý projekt má svoje zprávy popsané v `README.md`. Společná pravidla:
 
-**Rust, Python a JavaScript.** Podle projektu:
+- Deska posílá řádky zakončené `\n`, například `LED 1`.
+- Po startu deska sama ohlásí stav, aby aplikace poznala, že je připravená. Otevření portu desku obvykle restartuje.
+- Příkaz pro desku je jeden znak, například `t`. Na `?` deska odpoví aktuálním stavem.
+- Port může mít otevřený jen jeden program. Před nahráním firmwaru aplikaci ukonči.
 
-- **Rust**, když má deska fungovat samostatně, nebo když projekt používá DHT11 či IR přijímač.
-- **Python**, když jde o měření, grafy a zpracování dat v počítači.
-- **JavaScript**, když jde o propojení s webem.
+## Další možnosti
 
-Instalace a příprava desky: [instalace.md](instalace.md).
+Kdyby Rust nevyhovoval, na desce (předpokládá se čip ATmega328P, 32 KB flash a 2 KB RAM) může běžet i:
+
+- **C++ (Arduino):** nejvíc návodů a knihoven, používá ho i manuál ke kitu.
+- **C bez Arduino knihoven:** pro pochopení registrů a časovačů.
+- **Go (TinyGo):** jen malé projekty, 2 KB RAM rychle dojdou.
+
+MicroPython a CircuitPython se do 2 KB RAM nevejdou, potřebují třeba Raspberry Pi Pico nebo ESP32.

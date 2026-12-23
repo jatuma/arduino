@@ -1,8 +1,14 @@
 # 01 – Tlačítko a LED
 
-Každý stisk tlačítka přepne LED. Stejný projekt v Rustu, Pythonu a JavaScriptu.
+LED se přepíná tlačítkem i z počítače a aplikace ukazuje její aktuální stav. Tlačítko funguje i bez připojené aplikace.
 
-**Stav:** Python a JavaScript vyzkoušené na simulované desce, Rust zatím nepřeložený. Na skutečné desce nic z toho neběželo.
+**Stav:** aplikace vyzkoušené proti simulované desce, kód firmwaru se přeloží, výsledný soubor pro desku ale zatím nevznikl (chybí `avr-gcc`). Na skutečné desce nic z toho neběželo.
+
+| Složka | Co to je | Kde běží |
+|---|---|---|
+| `firmware/` | program v Rustu | na desce |
+| `python/` | aplikace v terminálu | v počítači |
+| `javascript/` | stejná aplikace v Node.js | v počítači |
 
 ## Součástky
 
@@ -36,26 +42,36 @@ flowchart LR
     UNO -. "5V, GND" .-> LED
 ```
 
+## Komunikace
+
+Sériová linka přes USB, 57600 baudů.
+
+| Směr | Zpráva | Význam |
+|---|---|---|
+| počítač → deska | `1` / `0` | zapnout / vypnout LED |
+| počítač → deska | `t` | přepnout LED |
+| počítač → deska | `?` | pošli stav |
+| deska → počítač | `LED 1` / `LED 0` | LED svítí / nesvítí |
+
+Deska posílá stav po startu, po každém příkazu a po stisku tlačítka. Další příkaz posílej až po její odpovědi.
+
 ## Spuštění
 
 Nejdřív projdi [instalaci a přípravu desky](../../docs/instalace.md).
 
-**Rust** (program se nahraje do desky a běží samostatně):
+1. Nahraj firmware do desky:
 
-```bash
-cd rust && cargo run
-```
+   ```bash
+   cd firmware && cargo run
+   ```
 
-**Python** (deska s Firmatou musí zůstat připojená):
+2. Spusť jednu z aplikací. Port může mít otevřený jen jedna.
 
-```bash
-cd python && uv run main.py
-```
+   ```bash
+   cd python && uv run main.py
+   ```
+   ```bash
+   cd javascript && npm install && npm start
+   ```
 
-**JavaScript** (deska s Firmatou musí zůstat připojená):
-
-```bash
-cd javascript && npm install && npm start
-```
-
-Python a JavaScript si port najdou samy. Když vyberou špatný, zadej ho: `uv run main.py /dev/cu.usbserial-XXXX` nebo `npm start -- /dev/cu.usbserial-XXXX`.
+Aplikace si port najdou samy. Když vyberou špatný, zadej ho: `uv run main.py /dev/cu.usbserial-XXXX` nebo `npm start -- /dev/cu.usbserial-XXXX`.
