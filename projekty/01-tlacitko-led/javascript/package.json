@@ -1,0 +1,12 @@
+{
+  "name": "tlacitko-led",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "johnny-five": "2.1.0"
+  }
+}

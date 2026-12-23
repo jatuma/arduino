@@ -1,0 +1,31 @@
+[package]
+name = "tlacitko-led"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "tlacitko-led"
+test = false
+bench = false
+
+[dependencies]
+panic-halt = "1.0.0"
+
+[dependencies.arduino-hal]
+git = "https://github.com/rahix/avr-hal"
+rev = "0bbec46f7cfee8542f89f0257619d76cddbf835b"
+features = ["arduino-uno"]
+
+# Čip má jen 32 KB flash, proto optimalizace na velikost i v dev profilu.
+[profile.dev]
+panic = "abort"
+lto = true
+opt-level = "s"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+debug = true
+lto = true
+opt-level = "s"

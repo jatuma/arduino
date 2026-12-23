@@ -1,0 +1,3 @@
+[general]
+board = "uno"
+open-console = false

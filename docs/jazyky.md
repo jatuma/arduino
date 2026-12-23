@@ -25,6 +25,12 @@ Na desce je nahraný firmware Firmata a počítač ji ovládá přes USB. Deska 
 
 **MicroPython a CircuitPython** se do 2 KB RAM nevejdou. Pro Python přímo na čipu je potřeba jiná deska, například Raspberry Pi Pico nebo ESP32.
 
-## Doporučení
+## Co používám
 
-**C++ ve VS Code s PlatformIO.** Funguje se všemi moduly z kitu a každý projekt má v `platformio.ini` zapsanou desku i verze knihoven, což se do repozitáře hodí. Arduino IDE je jednodušší na instalaci, verze knihoven ale u projektu standardně nedrží.
+**Rust, Python a JavaScript.** Podle projektu:
+
+- **Rust**, když má deska fungovat samostatně, nebo když projekt používá DHT11 či IR přijímač.
+- **Python**, když jde o měření, grafy a zpracování dat v počítači.
+- **JavaScript**, když jde o propojení s webem.
+
+Instalace a příprava desky: [instalace.md](instalace.md).
